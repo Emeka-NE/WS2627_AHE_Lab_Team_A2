@@ -1,0 +1,36 @@
+# Vivado generated directories & files
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+*.srcs/sources_1/bd/*/ip/
+*.jou
+*.log
+*.str
+*.zip
+
+# Vitis & CMake build artifacts
+**/build/
+**/build_configs/
+**/CMakeFiles/
+**/.Xil/
+**/Debug/
+**/Release/
+*.o
+*.obj
+*.elf
+*.bin
+*.bit
+*.ltx
+
+# Keep essential hardware handoff & source files
+!*.xsa
+!*.vhd
+!*.v
+!*.sv
+!*.xdc
+!*.c
+!*.h
+!*.tcl
