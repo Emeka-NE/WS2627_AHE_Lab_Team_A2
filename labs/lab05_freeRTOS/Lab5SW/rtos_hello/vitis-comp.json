@@ -1,0 +1,16 @@
+{
+  "name": "rtos_hello",
+  "type": "HOST",
+  "platform": "platform_freeRTOS",
+  "domain": "freertos_microblaze_0",
+  "cpuInstance": "microblaze_0",
+  "cpuType": "microblaze",
+  "os": "freertos",
+  "configuration": {
+    "componentType": "HOST",
+    "hostToolchainConfigurations": []
+  },
+  "domainRealName": "freertos_microblaze_0",
+  "useSysrootToolchain": false,
+  "applicationFlow": "EMBEDDED"
+}
