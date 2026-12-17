@@ -1,0 +1,91 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.125501",
+   "Default View_TopLeft":"-207,-2566",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0
+#  -string -flagsOSRD
+preplace port ddr2_sdram -pg 1 -lvl 10 -x 3330 -y -380 -defaultsOSRD
+preplace port dip_switches_16bits -pg 1 -lvl 10 -x 3330 -y -350 -defaultsOSRD
+preplace port led_16bits -pg 1 -lvl 10 -x 3330 -y -410 -defaultsOSRD
+preplace port dual_seven_seg_led_disp -pg 1 -lvl 10 -x 3330 -y -470 -defaultsOSRD
+preplace port seven_seg_led_an -pg 1 -lvl 10 -x 3330 -y -290 -defaultsOSRD
+preplace port usb_uart -pg 1 -lvl 10 -x 3330 -y -320 -defaultsOSRD
+preplace port port-id_sys_clock -pg 1 -lvl 0 -x -100 -y 220 -defaultsOSRD
+preplace port port-id_reset -pg 1 -lvl 0 -x -100 -y 190 -defaultsOSRD
+preplace port port-id_m_clk_0 -pg 1 -lvl 10 -x 3330 -y -710 -defaultsOSRD
+preplace port port-id_m_lrsel_0 -pg 1 -lvl 10 -x 3330 -y -580 -defaultsOSRD
+preplace port port-id_m_data_0 -pg 1 -lvl 0 -x -100 -y -600 -defaultsOSRD
+preplace port port-id_io0_o_0 -pg 1 -lvl 10 -x 3330 -y -620 -defaultsOSRD
+preplace port port-id_sck_o_0 -pg 1 -lvl 10 -x 3330 -y -500 -defaultsOSRD
+preplace portBus ss_o_0 -pg 1 -lvl 10 -x 3330 -y -440 -defaultsOSRD
+preplace portBus gpio_io_o_0 -pg 1 -lvl 10 -x 3330 -y -680 -defaultsOSRD
+preplace inst microblaze_0 -pg 1 -lvl 6 -x 1660 -y 40 -defaultsOSRD
+preplace inst microblaze_0_local_memory -pg 1 -lvl 7 -x 2170 -y 30 -defaultsOSRD
+preplace inst mdm_1 -pg 1 -lvl 6 -x 1660 -y 360 -defaultsOSRD
+preplace inst clk_wiz_1 -pg 1 -lvl 6 -x 1660 -y 210 -defaultsOSRD
+preplace inst rst_clk_wiz_1_100M -pg 1 -lvl 7 -x 2170 -y 210 -defaultsOSRD
+preplace inst mig_7series_0 -pg 1 -lvl 7 -x 2170 -y -150 -defaultsOSRD
+preplace inst axi_smc -pg 1 -lvl 9 -x 3110 -y -30 -defaultsOSRD
+preplace inst rst_mig_7series_0_81M -pg 1 -lvl 8 -x 2680 -y -310 -defaultsOSRD
+preplace inst axi_timer_0 -pg 1 -lvl 6 -x 1660 -y -360 -defaultsOSRD
+preplace inst axi_intc_0 -pg 1 -lvl 5 -x 1280 -y -370 -defaultsOSRD
+preplace inst axi_uartlite_0 -pg 1 -lvl 4 -x 940 -y -190 -defaultsOSRD
+preplace inst axi_gpio_0 -pg 1 -lvl 4 -x 940 -y -330 -defaultsOSRD
+preplace inst axi_gpio_1 -pg 1 -lvl 3 -x 640 -y -440 -defaultsOSRD
+preplace inst axi_smc_1 -pg 1 -lvl 8 -x 2680 -y -580 -defaultsOSRD
+preplace inst fir_axi_0 -pg 1 -lvl 2 -x 390 -y -590 -defaultsOSRD
+preplace inst axi_quad_spi_0 -pg 1 -lvl 1 -x 90 -y -440 -defaultsOSRD
+preplace inst axi_gpio_2 -pg 1 -lvl 1 -x 90 -y -690 -defaultsOSRD
+preplace netloc axi_timer_0_interrupt 1 4 3 1160 -480 NJ -480 1890
+preplace netloc clk_wiz_1_clk_out2 1 6 1 1980 -150n
+preplace netloc clk_wiz_1_locked 1 6 1 1900 230n
+preplace netloc fir_axi_0_m_clk 1 2 8 NJ -600 NJ -600 NJ -600 NJ -600 1990J -390 2460J -130 2930J -700 3290J
+preplace netloc fir_axi_0_m_lrsel 1 2 8 NJ -580 NJ -580 NJ -580 NJ -580 1980J -380 2410J -120 2980J -580 NJ
+preplace netloc m_data_0_1 1 0 2 -80 -210 260
+preplace netloc mdm_1_debug_sys_rst 1 6 1 1980 230n
+preplace netloc microblaze_0_Clk 1 0 9 -60 -230 240 -440 510 -330 800 -460 1130 -460 1410 -130 1960 320 2420 120 2980
+preplace netloc mig_7series_0_mmcm_locked 1 7 1 2400 -270n
+preplace netloc mig_7series_0_ui_clk 1 7 2 2470 -10 N
+preplace netloc mig_7series_0_ui_clk_sync_rst 1 7 1 2370 -330n
+preplace netloc reset_1 1 0 7 NJ 190 N 190 N 190 N 190 N 190 1400 290 1970
+preplace netloc rst_clk_wiz_1_100M_bus_struct_reset 1 6 2 2000 330 2340
+preplace netloc rst_clk_wiz_1_100M_mb_reset 1 5 3 1430 430 N 430 2360
+preplace netloc rst_clk_wiz_1_100M_peripheral_aresetn 1 0 8 -70 -220 270 -420 500 -320 780 -470 1140 -470 1420J -470 1950J -350 2430
+preplace netloc rst_mig_7series_0_81M_peripheral_aresetn 1 6 3 1990 340 2510J 300 2950
+preplace netloc sys_clock_1 1 0 6 NJ 220 N 220 N 220 N 220 N 220 N
+preplace netloc axi_quad_spi_0_io0_o 1 1 9 230J -500 500J -530 NJ -530 NJ -530 NJ -530 1970J -370 2450J -150 2940J -620 NJ
+preplace netloc axi_quad_spi_0_sck_o 1 1 9 250J -490 510J -520 NJ -520 NJ -520 NJ -520 1960J -360 2390J -140 2970J -500 NJ
+preplace netloc axi_quad_spi_0_ss_o 1 1 9 220J -740 NJ -740 NJ -740 NJ -740 NJ -740 NJ -740 NJ -740 NJ -740 3300J
+preplace netloc axi_gpio_2_gpio_io_o 1 1 9 NJ -680 NJ -680 NJ -680 NJ -680 NJ -680 NJ -680 2510J -160 2920J -680 NJ
+preplace netloc axi_gpio_0_GPIO 1 4 6 1080J -240 NJ -240 1890J -320 2380J -430 NJ -430 3260J
+preplace netloc axi_gpio_0_GPIO2 1 4 6 1070J -230 NJ -230 1900J -310 2500J -410 NJ -410 NJ
+preplace netloc axi_gpio_1_GPIO 1 3 7 750J -760 NJ -760 NJ -760 NJ -760 NJ -760 NJ -760 3310J
+preplace netloc axi_gpio_1_GPIO2 1 3 7 760J -750 NJ -750 NJ -750 NJ -750 NJ -750 NJ -750 3280J
+preplace netloc axi_intc_0_interrupt 1 5 1 1400 -370n
+preplace netloc axi_smc_1_M00_AXI 1 3 6 830 -430 1100J -220 NJ -220 1930J -300 2500J -210 2910
+preplace netloc axi_smc_1_M01_AXI 1 2 7 530 -720 NJ -720 NJ -720 NJ -720 NJ -720 NJ -720 2850
+preplace netloc axi_smc_1_M02_AXI 1 4 5 1150 -210 NJ -210 1960J -290 2490J -200 2900
+preplace netloc axi_smc_1_M03_AXI 1 5 4 1430 -250 1910J -280 2440J -190 2890
+preplace netloc axi_smc_1_M04_AXI 1 3 6 820 -450 1120J -200 NJ -200 1980J -270 2380J -180 2880
+preplace netloc axi_smc_1_M05_AXI 1 1 8 280 -360 NJ -360 770J -440 1090J -190 NJ -190 1990J -260 2340J -170 2870
+preplace netloc axi_smc_M00_AXI 1 6 4 2000 -730 NJ -730 NJ -730 3240
+preplace netloc axi_uartlite_0_UART 1 4 6 1110J -710 NJ -710 NJ -710 NJ -710 NJ -710 3270J
+preplace netloc microblaze_0_M_AXI_DC 1 6 3 1930J 310 NJ 310 2970
+preplace netloc microblaze_0_M_AXI_DP 1 6 2 1940J -400 2340
+preplace netloc microblaze_0_M_AXI_IC 1 6 3 1950J 110 NJ 110 2960
+preplace netloc microblaze_0_debug 1 5 2 1430 -60 1890J
+preplace netloc microblaze_0_dlmb_1 1 6 1 N 0
+preplace netloc microblaze_0_ilmb_1 1 6 1 N 20
+preplace netloc mig_7series_0_DDR2 1 7 3 2480 -420 N -420 3250
+preplace netloc axi_smc_1_M06_AXI 1 0 9 -40 -250 NJ -250 520J -350 790J -420 1060J -180 NJ -180 1920J -340 2350J -450 2860
+preplace netloc axi_smc_1_M07_AXI 1 0 9 -50 -240 NJ -240 530J -340 810J -410 1050J -170 NJ -170 1950J -330 2360J -440 2850
+levelinfo -pg 1 -100 90 390 640 940 1280 1660 2170 2680 3110 3330
+pagesize -pg 1 -db -bbox -sgen -210 -770 3540 450
+"
+}
+{
+   "da_axi4_cnt":"9",
+   "da_board_cnt":"9",
+   "da_mb_cnt":"1"
+}

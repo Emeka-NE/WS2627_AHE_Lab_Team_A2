@@ -1,0 +1,118 @@
+#include <stdint.h>
+#include "sleep.h"
+#include "xil_io.h"
+#include "xil_printf.h"
+#include "xparameters.h"
+
+/* Hardware base addresses */
+#define FIR_BASEADDR      0x44A00000U
+
+#ifdef XPAR_AXI_GPIO_0_BASEADDR
+#define GPIO_BASE_ADDR    XPAR_AXI_GPIO_0_BASEADDR
+#else
+#define GPIO_BASE_ADDR    0x40000000U
+#endif
+
+/* AXI GPIO register offsets (Channel 1 = Switches, Channel 2 = LEDs) */
+#define GPIO_CH1_DATA     0x00U
+#define GPIO_CH1_TRI      0x04U
+#define GPIO_CH2_DATA     0x08U
+#define GPIO_CH2_TRI      0x0CU
+
+/* Custom FIR + Peak Detector register offsets */
+#define REG_CTRL_OFFSET   0x00U
+#define REG_SAMPLE_OFFSET 0x04U
+#define REG_Y_OUT_OFFSET  0x08U
+#define REG_PEAKS_OFFSET  0x0CU
+
+/* Logarithmic thresholds calibrated just above room silence (Bass=68, Treble=261) */
+static const uint32_t BASS_THRESH_8[8]   = { 85U, 125U, 180U, 260U, 380U, 550U, 800U, 1150U };
+static const uint32_t TREBLE_THRESH_8[8] = { 285U, 350U, 440U, 560U, 720U, 950U, 1250U, 1650U };
+static const uint32_t VU_THRESH_16[16]   = {
+    285U, 325U, 375U, 435U, 505U, 585U, 675U, 775U,
+    885U, 1005U, 1135U, 1275U, 1425U, 1585U, 1755U, 1950U
+};
+
+static uint16_t value_to_bar(uint32_t val, const uint32_t *thresholds, int num_leds)
+{
+    int lit = 0;
+    for (int i = 0; i < num_leds; i++) {
+        if (val > thresholds[i]) {
+            lit = i + 1;
+        } else {
+            break;
+        }
+    }
+    return (lit <= 0) ? 0x0000U : (uint16_t)((1U << lit) - 1U);
+}
+
+int main(void)
+{
+    /* Channel 1 = Switches (inputs), Channel 2 = LEDs (outputs) */
+    Xil_Out32(GPIO_BASE_ADDR + GPIO_CH1_TRI, 0xFFFFU);
+    Xil_Out32(GPIO_BASE_ADDR + GPIO_CH2_TRI, 0x0000U);
+
+    /* Quick 150 ms startup flash */
+    Xil_Out32(GPIO_BASE_ADDR + GPIO_CH2_DATA, 0xFFFFU);
+    usleep(150000);
+    Xil_Out32(GPIO_BASE_ADDR + GPIO_CH2_DATA, 0x0000U);
+
+    xil_printf("\r\n=== Nexys A7-100T Instant 200Hz Audio Visualizer ===\r\n");
+    xil_printf("SW0=0: Bass(LD0..7)/Treble(LD8..15) | SW0=1: 16-LED VU | SW1=1: Fast Smooth\r\n");
+
+    /* Enable live PDM microphone mode (bit 1 = 1) and reset peaks */
+    Xil_Out32(FIR_BASEADDR + REG_CTRL_OFFSET, 0x06U);
+    Xil_Out32(FIR_BASEADDR + REG_CTRL_OFFSET, 0x02U);
+
+    uint32_t smooth_bass   = 0U;
+    uint32_t smooth_treble = 0U;
+    uint32_t uart_div      = 0U;
+
+    while (1) {
+        /* 5 ms window (200 Hz refresh) captures full bass cycles with zero visual lag */
+        usleep(5000);
+
+        uint32_t peaks       = Xil_In32(FIR_BASEADDR + REG_PEAKS_OFFSET);
+        uint32_t bass_peak   = peaks & 0xFFFFU;
+        uint32_t treble_peak = peaks >> 16;
+
+        /* Reset hardware peak-hold registers for the next 5 ms window */
+        Xil_Out32(FIR_BASEADDR + REG_CTRL_OFFSET, 0x06U);
+        Xil_Out32(FIR_BASEADDR + REG_CTRL_OFFSET, 0x02U);
+
+        uint32_t sw          = Xil_In32(GPIO_BASE_ADDR + GPIO_CH1_DATA) & 0xFFFFU;
+        int full_vu_mode     = ((sw & 0x0001U) != 0U); /* SW0 */
+        int fast_smooth_mode = ((sw & 0x0002U) != 0U); /* SW1 */
+
+        uint32_t disp_bass   = bass_peak;
+        uint32_t disp_treble = treble_peak;
+
+        if (fast_smooth_mode) {
+            /* Optional ultra-fast ~25 ms decay if SW1=1 */
+            smooth_bass   = (bass_peak > smooth_bass)     ? bass_peak   : (smooth_bass * 3U) / 4U;
+            smooth_treble = (treble_peak > smooth_treble) ? treble_peak : (smooth_treble * 3U) / 4U;
+            disp_bass     = smooth_bass;
+            disp_treble   = smooth_treble;
+        }
+
+        uint16_t led_pattern = 0x0000U;
+        if (full_vu_mode) {
+            uint32_t total = (disp_bass > disp_treble) ? disp_bass : disp_treble;
+            led_pattern = value_to_bar(total, VU_THRESH_16, 16);
+        } else {
+            uint16_t bass_bar   = value_to_bar(disp_bass,   BASS_THRESH_8,   8);
+            uint16_t treble_bar = value_to_bar(disp_treble, TREBLE_THRESH_8, 8);
+            led_pattern = (uint16_t)((treble_bar << 8) | bass_bar);
+        }
+
+        Xil_Out32(GPIO_BASE_ADDR + GPIO_CH2_DATA, led_pattern);
+
+        /* Print every 100 frames (500 ms) so 9600-baud UART never interrupts the LEDs */
+        if (++uart_div >= 100U) {
+            uart_div = 0U;
+            xil_printf("B:%4lu | T:%4lu\r\n", disp_bass, disp_treble);
+        }
+    }
+
+    return 0;
+}

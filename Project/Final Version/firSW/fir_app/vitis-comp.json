@@ -1,0 +1,17 @@
+{
+  "name": "fir_app",
+  "type": "HOST",
+  "platform": "D:/firSW/platform_fir/export/platform_fir/platform_fir.xpfm",
+  "domain": "freertos_microblaze_0",
+  "cpuInstance": "microblaze_0",
+  "cpuType": "microblaze",
+  "os": "freertos",
+  "configuration": {
+    "componentType": "HOST",
+    "hostToolchainConfigurations": []
+  },
+  "domainRealName": "freertos_microblaze_0",
+  "useSysrootToolchain": false,
+  "applicationFlow": "EMBEDDED",
+  "template": "freertos_hello_world"
+}
